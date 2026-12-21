@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cix1m5qrrlpa1"]
-
-[ext_resource type="ArrayMesh" uid="uid://dxbxtxfo8utxr" path="res://Environment/Cube1.obj" id="1_x5m3t"]
-
-[node name="TestCube" type="MeshInstance3D" unique_id=448291225]
-mesh = ExtResource("1_x5m3t")

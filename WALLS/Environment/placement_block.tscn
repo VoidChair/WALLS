@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b4v2bl34mhpw7"]
 
-[ext_resource type="ArrayMesh" uid="uid://bmrdee4oqi8k3" path="res://Environment/Cube3.obj" id="1_mdusl"]
 [ext_resource type="Script" uid="uid://btif20kvl3ps0" path="res://Environment/block.gd" id="1_ubndc"]
-[ext_resource type="Shape3D" uid="uid://ck2uqbok6683c" path="res://Environment/CubeColl.tres" id="3_mdusl"]
+[ext_resource type="ArrayMesh" uid="uid://dxbxtxfo8utxr" path="res://Environment/Cube1.obj" id="1_x34v4"]
+[ext_resource type="Material" uid="uid://cyp5x02syatsw" path="res://Environment/CubeMat1.tres" id="2_ubndc"]
 [ext_resource type="AudioStream" uid="uid://cf56o4f8wkg4j" path="res://SFX/block_click.ogg" id="4_mdusl"]
 
 [sub_resource type="Animation" id="Animation_mdusl"]
@@ -83,29 +83,29 @@ _data = {
 &"start": SubResource("Animation_wypog")
 }
 
-[node name="PlacementBlock" type="MeshInstance3D" unique_id=1531755955]
-cast_shadow = 0
-mesh = ExtResource("1_mdusl")
+[sub_resource type="BoxShape3D" id="BoxShape3D_ubndc"]
+
+[node name="PlacementBlock" type="Node3D" unique_id=1136778002]
 script = ExtResource("1_ubndc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1561199380]
-root_node = NodePath("../Positioner")
+root_node = NodePath("../Mesh")
 libraries/ = SubResource("AnimationLibrary_yfu01")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1823139876 groups=["environment", "grid"]]
-visible = false
 collision_layer = 7
 collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=57079359]
-shape = ExtResource("3_mdusl")
-disabled = true
+shape = SubResource("BoxShape3D_ubndc")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1531755955]
+cast_shadow = 0
+mesh = ExtResource("1_x34v4")
+surface_material_override/0 = ExtResource("2_ubndc")
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=770979120]
 stream = ExtResource("4_mdusl")
 volume_db = -25.0
 pitch_scale = 0.86
 bus = &"SFX"
-
-[node name="Positioner" type="Node3D" parent="." unique_id=1136778002]
-top_level = true

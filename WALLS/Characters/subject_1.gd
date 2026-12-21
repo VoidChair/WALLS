@@ -28,8 +28,8 @@ var go_forward = true
 var walled = false
 var pit = false
 
-@export var starting_rot = 0.0
-var starting_position = Vector3(0, 0, 0)
+@export var starting_rot := 0.0
+var starting_position := Vector3(0, 0, 0)
 var started = false
 var delay := 0.05
 
@@ -46,10 +46,6 @@ var delay := 0.05
 
 var cube: Node3D
 var cube_hold = false
-var collectible: Node3D
-var collected = false
-@onready var collectible_pos: Node3D = $MeshControl/CollectiblePos
-
 
 @onready var trail_timer: Timer = $TrailTimer
 @onready var dots: Node3D = $Dots
@@ -66,7 +62,6 @@ var grav = -30.0
 var ascend = false
 var grounded = false
 var test = 0
-var active = false
 @onready var walk_sfx: AudioStreamPlayer = $WalkSFX
 
 
@@ -74,23 +69,14 @@ func _ready() -> void:
 	coll.set_deferred("disabled", true)
 	hide()
 
-func wait():
-	pass
-
 func begin():
-	active = true
 	ascend = false
 	looker.rotation.y = deg_to_rad(starting_rot)
 	mesh.rotation.y = looker.rotation.y
-	starting_position = global_position
-	#starting_position = global_position * Vector3(1, 0, 1)
+	starting_position = global_position * Vector3(1, 0, 1)
 	global_position.y = 30.0
 	show()
-	cube_anim.play("RESET")
-	forward_coll.set_deferred("disabled", false)
-	#delay = (abs(global_position.x) + global_position.z) * 0.04 + 0.05
-	#delay = 1.0
-	delay = abs((global_position - get_parent_node_3d().global_position).length()) * 0.04
+	delay = (abs(global_position.x) + global_position.z) * 0.04 + 0.05
 	await get_tree().create_timer(delay, false).timeout
 	coll.set_deferred("disabled", false)
 	velocity.y = grav
@@ -98,6 +84,7 @@ func begin():
 	cube_anim.play("Spawn")
 	#coll.set_deferred("disabled", true)
 	#forward_coll.set_deferred("disabled", true)
+
 
 
 func start():
@@ -110,8 +97,6 @@ func start():
 	trail_timer.paused = false
 
 func _physics_process(delta: float) -> void:
-	if active == false:
-		return
 	if ascend == true:
 		velocity.y = lerpf(velocity.y, 25, delta * 2)
 	elif not is_on_floor() and can_fall == true:
@@ -126,10 +111,6 @@ func _physics_process(delta: float) -> void:
 		grounded = true
 		anim_tree["parameters/conditions/fall"] = false
 		anim_tree["parameters/conditions/land"] = true
-	
-	anim_tree["parameters/Movement/IdleRun/blend_position"] = lerpf(anim_tree["parameters/Movement/IdleRun/blend_position"], abs(velocity.x) + abs(velocity.z), delta * 10)
-	anim_tree["parameters/Movement/CubeHold/blend_position"] = lerpf(anim_tree["parameters/Movement/CubeHold/blend_position"], abs(velocity.x) + abs(velocity.z), delta * 10)
-	
 	
 	
 	if left.is_colliding() or left_2.is_colliding() or not pit_detect_left.is_colliding() or not pit_detect_left_2.is_colliding():
@@ -172,6 +153,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 	
+	anim_tree["parameters/Movement/IdleRun/blend_position"] = lerpf(anim_tree["parameters/Movement/IdleRun/blend_position"], abs(velocity.x) + abs(velocity.z), delta * 10)
+	anim_tree["parameters/Movement/CubeHold/blend_position"] = lerpf(anim_tree["parameters/Movement/CubeHold/blend_position"], abs(velocity.x) + abs(velocity.z), delta * 10)
 	
 
 
@@ -201,8 +184,6 @@ func reset():
 	cube_coll.set_deferred("disabled", true)
 	trail_timer.stop()
 	trail_timer.paused = false
-	collected = false
-	#show()
 	if dots.get_child_count() > 0:
 		for c in dots.get_children():
 			c.pause()
@@ -212,60 +193,21 @@ func goal():
 	ascend = true
 	cube_anim.play("Spin")
 	cube_coll.set_deferred("disabled", true)
-	forward_coll.set_deferred("disabled", true)
 	trail_timer.paused = true
 	await get_tree().create_timer(3.0, false).timeout
 	ascend = false
 	can_fall = false
-	active = false
-	
 
 func end():
 	can_move = false
 	ascend = true
 	trail_timer.paused = true
-	forward_coll.set_deferred("disabled", true)
-	cube_coll.set_deferred("disabled", true)
 	if dots.get_child_count() > 0:
 		for c in dots.get_children():
 			c.disappear()
 	await get_tree().create_timer(3.0, false).timeout
 	ascend = false
 	can_fall = false
-	hide()
-	reset()
-	active = false
-
-func greetings():
-	can_move = false
-	trail_timer.paused = true
-	await get_tree().create_timer(0.5, false).timeout
-	anim_tree["parameters/conditions/wave"] = true
-	await get_tree().create_timer(0.1, false).timeout
-	anim_tree["parameters/conditions/wave"] = false
-	await get_tree().create_timer(3.0, false).timeout
-	ascend = true
-	cube_anim.play("Spin")
-	if dots.get_child_count() > 0:
-		for c in dots.get_children():
-			c.disappear()
-	await get_tree().create_timer(3.0, false).timeout
-	ascend = false
-	can_fall = false
-	reset()
-
-func wave():
-	if get_tree().current_scene.direction == 1:
-		await get_tree().create_timer(1.0, false).timeout
-		anim_tree["parameters/conditions/wave_left"] = true
-		await get_tree().create_timer(0.1, false).timeout
-		anim_tree["parameters/conditions/wave_left"] = false
-	elif get_tree().current_scene.direction == -1:
-		await get_tree().create_timer(1.0, false).timeout
-		anim_tree["parameters/conditions/wave_right"] = true
-		await get_tree().create_timer(0.1, false).timeout
-		anim_tree["parameters/conditions/wave_right"] = false
-	#cube_anim.play("Wake")
 
 func intersection():
 	if walled == true or interrupt == true or started == false:
@@ -300,11 +242,11 @@ func intersection():
 		looker.rotation.y += deg_to_rad(180)
 	anim_tree["parameters/conditions/look"] = false
 	anim_tree["parameters/conditions/go"] = true
-	cube_anim.play("CollisionReset")
 	await get_tree().create_timer(0.1, false).timeout
 	if started == false or interrupt == true:
 		return
 	walled = false
+	cube_anim.play("CollisionReset")
 	can_move = true
 	trail_timer.paused = false
 
@@ -365,7 +307,6 @@ func released():
 func fall():
 	if started == false:
 		return
-	interrupt = true
 	cube_anim.play("Fall")
 	await get_tree().create_timer(0.4, false).timeout
 	if started == false:
@@ -385,37 +326,6 @@ func fall():
 	if started == false:
 		return
 	can_move = true
-	interrupt = false
-
-func explode():
-	interrupt = true
-	hide()
-	if cube_hold == true:
-		cube.global_position = global_position + Vector3(0, 2, 0)
-		cube.released()
-		anim_tree["parameters/Movement/CubeSwitch/blend_amount"] = 0
-		anim_tree["parameters/LookAround/blend_position"] = 0
-		anim_tree["parameters/Launch/blend_position"] = 0
-	can_move = false
-	cube_anim.play("Spawn")
-	can_fall = true
-	global_position = starting_position + Vector3(0, 30, 0)
-	cube_hold = false
-	show()
-	looker.rotation.y = deg_to_rad(starting_rot)
-	mesh.rotation.y = looker.rotation.y
-	await get_tree().create_timer(3.0, false).timeout
-	if started == false:
-		return
-	can_move = true
-	interrupt = false
-
-
-func collect(c):
-	c.collect(1, collectible_pos)
-	collected = true
-
-
 
 func _on_forward_body_entered(body: Node3D) -> void:
 	if body.is_in_group("environment") and walled == false and can_move == true:
@@ -452,7 +362,7 @@ func _on_forward_body_entered(body: Node3D) -> void:
 
 
 func _on_forward_area_entered(area: Area3D) -> void:
-	if area.is_in_group("button") and cube_hold == true and can_move == true and interrupt == false:
+	if area.is_in_group("button") and cube_hold == true and can_move == true:
 		can_move = false
 		cube_anim.play("Drop")
 		puzzle_cube.hide()

@@ -10,13 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://741o635156hj" path="res://SFX/fall.wav" id="8_ra687"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n03ys"]
-radius = 0.2
+radius = 0.1
 height = 1.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_mtl15"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m3uow"]
-size = Vector3(0.4, 0.4, 0.3)
+size = Vector3(0.4, 0.4, 0.4)
 
 [sub_resource type="Animation" id="Animation_3sylj"]
 resource_name = "CollisionReset"
@@ -481,22 +481,11 @@ animation = &"Idle"
 animation = &"Run"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_1xpsu"]
-max_space = 10.0
 blend_point_0/node = SubResource("AnimationNodeAnimation_h3cq3")
 blend_point_0/pos = 0.0
-blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_0bj6x")
 blend_point_1/pos = 5.0
-blend_point_1/name = &"1"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ra687"]
-animation = &"Sleep"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rbdh6"]
-animation = &"WakeUp"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1xpsu"]
-animation = &"WaveLeft"
+max_space = 10.0
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8m2vy"]
 xfade_time = 0.1
@@ -531,26 +520,6 @@ xfade_time = 0.1
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v2ky0"]
-advance_mode = 2
-advance_condition = &"sleep"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_akyce"]
-advance_mode = 2
-advance_condition = &"wake"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8sxu1"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p0whh"]
-advance_mode = 2
-advance_condition = &"wave_left"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vubuc"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bh81o"]
 states/Bonk/node = SubResource("AnimationNodeAnimation_pkfd3")
 states/Bonk/position = Vector2(396, -44)
@@ -563,14 +532,8 @@ states/Land/node = SubResource("AnimationNodeAnimation_1jkda")
 states/Land/position = Vector2(396, 220)
 states/Movement/node = SubResource("AnimationNodeBlendSpace1D_1xpsu")
 states/Movement/position = Vector2(396, 100)
-states/Sleep/node = SubResource("AnimationNodeAnimation_ra687")
-states/Sleep/position = Vector2(200, 22)
-states/WakeUp/node = SubResource("AnimationNodeAnimation_rbdh6")
-states/WakeUp/position = Vector2(200, -44)
-states/WaveLeft/node = SubResource("AnimationNodeAnimation_1xpsu")
-states/WaveLeft/position = Vector2(200, 220)
-transitions = ["Fall", "Falling", SubResource("AnimationNodeStateMachineTransition_8m2vy"), "Falling", "Land", SubResource("AnimationNodeStateMachineTransition_wry80"), "Start", "Movement", SubResource("AnimationNodeStateMachineTransition_vq0j8"), "Movement", "Fall", SubResource("AnimationNodeStateMachineTransition_utm2v"), "Land", "Movement", SubResource("AnimationNodeStateMachineTransition_ux6hf"), "Movement", "Bonk", SubResource("AnimationNodeStateMachineTransition_c2by7"), "Bonk", "Movement", SubResource("AnimationNodeStateMachineTransition_lyeko"), "Movement", "Sleep", SubResource("AnimationNodeStateMachineTransition_v2ky0"), "Sleep", "WakeUp", SubResource("AnimationNodeStateMachineTransition_akyce"), "WakeUp", "Movement", SubResource("AnimationNodeStateMachineTransition_8sxu1"), "Movement", "WaveLeft", SubResource("AnimationNodeStateMachineTransition_p0whh"), "WaveLeft", "Movement", SubResource("AnimationNodeStateMachineTransition_vubuc")]
-graph_offset = Vector2(-484, 15)
+transitions = ["Fall", "Falling", SubResource("AnimationNodeStateMachineTransition_8m2vy"), "Falling", "Land", SubResource("AnimationNodeStateMachineTransition_wry80"), "Start", "Movement", SubResource("AnimationNodeStateMachineTransition_vq0j8"), "Movement", "Fall", SubResource("AnimationNodeStateMachineTransition_utm2v"), "Land", "Movement", SubResource("AnimationNodeStateMachineTransition_ux6hf"), "Movement", "Bonk", SubResource("AnimationNodeStateMachineTransition_c2by7"), "Bonk", "Movement", SubResource("AnimationNodeStateMachineTransition_lyeko")]
+graph_offset = Vector2(-211, -55)
 
 [node name="Subject2" type="CharacterBody3D" unique_id=1566337552 groups=["subject"]]
 script = ExtResource("1_0bj6x")
@@ -588,37 +551,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="Subject2" parent="MeshControl/Pivot" unique_id=532933037 instance=ExtResource("2_uvx1g")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, -0.5, 0)
 
-[node name="Skeleton3D" parent="MeshControl/Pivot/Subject2/Armature" parent_id_path=PackedInt32Array(532933037, 1134486004) index="0" unique_id=702330125]
-bones/1/position = Vector3(0, 0.33773446, 0)
-bones/3/position = Vector3(0.29624408, 0.057792168, 2.4303457e-05)
-bones/3/rotation = Quaternion(-0.0023729058, -0.012413226, -0.9049804, 0.42526543)
+[node name="Skeleton3D" parent="MeshControl/Pivot/Subject2/Armature" parent_id_path=PackedInt32Array(532933037, 211883591) index="0" unique_id=1758519846]
+bones/1/position = Vector3(0, 0.3856805, 0)
+bones/3/position = Vector3(0.29610512, 0.05100756, -2.7094953e-05)
+bones/3/rotation = Quaternion(-0.0026741503, -0.012414548, -0.9102136, 0.4139443)
 bones/4/rotation = Quaternion(-0.019564163, 0.012728262, -0.03267351, 0.9991935)
-bones/5/position = Vector3(-0.30417803, 0.063659765, 3.597867e-05)
-bones/5/rotation = Quaternion(-0.0023620864, 0.010903656, 0.92909026, 0.3696847)
+bones/5/position = Vector3(-0.30412236, 0.057721235, -1.7475113e-05)
+bones/5/rotation = Quaternion(-0.0027346709, 0.01091659, 0.93445075, 0.35591456)
 bones/6/rotation = Quaternion(-0.019074308, -0.01460119, 0.04548585, 0.9986762)
-bones/8/position = Vector3(0.18557528, 0.33096015, 7.526245e-08)
-bones/8/rotation = Quaternion(0.0014683498, -0.010699497, 0.9928077, -0.11923185)
+bones/8/position = Vector3(0.1831088, 0.33104536, 1.664868e-07)
+bones/8/rotation = Quaternion(0.0012912055, -0.010743943, 0.9954084, -0.09510584)
 bones/9/rotation = Quaternion(0.019559288, -0.00014886643, -0.008950173, 0.9997687)
-bones/10/position = Vector3(-0.18950129, 0.33186445, -5.4307066e-08)
-bones/10/rotation = Quaternion(-0.001355289, -0.010224903, 0.9918393, 0.12707672)
+bones/10/position = Vector3(-0.18426912, 0.3318238, -6.256286e-07)
+bones/10/rotation = Quaternion(-0.001219549, -0.010259042, 0.994121, 0.107781395)
 bones/11/rotation = Quaternion(0.019404203, -6.695937e-05, 0.037686355, 0.9991012)
 
-[node name="Body" parent="MeshControl/Pivot/Subject2/Armature/Skeleton3D" index="0" unique_id=1065984783]
+[node name="Body" parent="MeshControl/Pivot/Subject2/Armature/Skeleton3D" index="0" unique_id=1633660]
 cast_shadow = 0
 surface_material_override/0 = ExtResource("3_uvx1g")
 
-[node name="Outline" parent="MeshControl/Pivot/Subject2/Armature/Skeleton3D" index="1" unique_id=1748963572]
+[node name="Outline" parent="MeshControl/Pivot/Subject2/Armature/Skeleton3D" index="1" unique_id=1282228201]
 cast_shadow = 0
 surface_material_override/0 = ExtResource("4_6c00u")
 
 [node name="Shadow" type="MeshInstance3D" parent="MeshControl" unique_id=614567598]
-transform = Transform3D(0.78, 0, 0, 0, 0.094, 0, 0, 0, 0.78, 0, 0.2, 0)
+transform = Transform3D(0.78, 0, 0, 0, 0.094, 0, 0, 0, 0.78, 0, 0.1, 0)
 visible = false
 cast_shadow = 3
 mesh = SubResource("SphereMesh_mtl15")
-
-[node name="CollectiblePos" type="Node3D" parent="MeshControl" unique_id=946786386]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29999998, -1)
 
 [node name="Looker" type="Node3D" parent="." unique_id=5301277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -628,9 +588,8 @@ collision_layer = 5
 collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Looker/Forward" unique_id=1546644856]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050000012, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.050000012, 0.5)
 shape = SubResource("BoxShape3D_m3uow")
-disabled = true
 
 [node name="Left" type="RayCast3D" parent="Looker" unique_id=1705155865]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0.3)
@@ -682,9 +641,6 @@ anim_player = NodePath("../MeshControl/Pivot/Subject2/AnimationPlayer")
 parameters/conditions/bonk = false
 parameters/conditions/fall = false
 parameters/conditions/land = false
-parameters/conditions/sleep = false
-parameters/conditions/wake = false
-parameters/conditions/wave_left = false
 parameters/Movement/blend_position = -0.23349631
 
 [node name="Glimmer" type="Sprite3D" parent="." unique_id=1347383831]

@@ -71,7 +71,7 @@ func pause():
 	if control_type == 2:
 		restart_button.grab_focus()
 	show()
-	get_tree().current_scene.deafen()
+	music.deafen()
 	get_tree().paused = true
 
 func unpause():
@@ -79,7 +79,7 @@ func unpause():
 	#get_tree().current_scene.unpause()
 	paused = false
 	hide()
-	get_tree().current_scene.undeafen()
+	music.undeafen()
 	get_tree().paused = false
 
 

@@ -1,8 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://b52msc0pjk2nr"]
-
-[ext_resource type="Texture2D" uid="uid://b8fhw8l24is0u" path="res://Environment/Rock/RockProp.png" id="1_bcutc"]
-
-[resource]
-albedo_color = Color(0.61, 0.47732502, 0.43310004, 1)
-albedo_texture = ExtResource("1_bcutc")
-texture_filter = 0

@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bbvnixce2iwet"]
-
-[ext_resource type="Texture2D" uid="uid://btce38miyx5yj" path="res://Environment/CubeTextureGrass1.png" id="1_ibqey"]
-
-[resource]
-albedo_color = Color(1, 0.49566668, 0.110000014, 1)
-albedo_texture = ExtResource("1_ibqey")

@@ -4,7 +4,6 @@
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_8q3os"]
 texture = ExtResource("1_q3h30")
-texture_type = 1
 
 [sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_m50tb"]
 default_input_values = [2, true, 3, 0.8]
@@ -21,14 +20,9 @@ default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
 op_type = 2
 operator = 2
 
-[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_q3h30"]
-constant = 1.0
-
 [resource]
-modes/depth_draw = 1
-modes/diffuse = 3
 flags/unshaded = true
-nodes/fragment/0/position = Vector2(1100, 60)
+nodes/fragment/0/position = Vector2(720, 100)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_8q3os")
 nodes/fragment/2/position = Vector2(20, 160)
 nodes/fragment/3/node = SubResource("VisualShaderNodeFresnel_m50tb")
@@ -39,6 +33,4 @@ nodes/fragment/5/node = SubResource("VisualShaderNodeColorConstant_5n6ah")
 nodes/fragment/5/position = Vector2(-160, 720)
 nodes/fragment/6/node = SubResource("VisualShaderNodeVectorOp_holkl")
 nodes/fragment/6/position = Vector2(420, 320)
-nodes/fragment/7/node = SubResource("VisualShaderNodeFloatConstant_q3h30")
-nodes/fragment/7/position = Vector2(727.83923, 640.76764)
-nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 5, 0, 4, 1, 4, 0, 6, 1, 2, 0, 0, 0, 7, 0, 0, 1)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 5, 0, 4, 1, 4, 0, 6, 1, 2, 0, 0, 0)

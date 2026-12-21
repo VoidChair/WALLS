@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://crsomph122ksm"]
-
-[ext_resource type="Texture2D" uid="uid://c07ywycujsnoq" path="res://Environment/Snow/SnowAccent.png" id="1_7rtvw"]
-
-[resource]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("1_7rtvw")
-texture_filter = 0

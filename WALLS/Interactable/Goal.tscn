@@ -4,12 +4,13 @@
 [ext_resource type="Shader" uid="uid://dmttwgcvr4uk0" path="res://Interactable/GoalLight.tres" id="2_5p28g"]
 [ext_resource type="ArrayMesh" uid="uid://b3bhc6yijwwmh" path="res://Interactable/Flag.obj" id="2_kkg5w"]
 [ext_resource type="Material" uid="uid://c73v8cstm5tgp" path="res://Environment/CubeMat2.tres" id="3_kkg5w"]
-[ext_resource type="Texture2D" uid="uid://bawt2l3rqh34o" path="res://Interactable/GoalSquare.png" id="4_ixfqd"]
+[ext_resource type="Texture2D" uid="uid://yqm2f5m448bv" path="res://Interactable/GoalRing.png" id="4_ixfqd"]
 [ext_resource type="AudioStream" uid="uid://bpt20sbt7bflp" path="res://SFX/goal.wav" id="8_mxhco"]
 [ext_resource type="AudioStream" uid="uid://d4dvmpkmagvpo" path="res://SFX/goal2.wav" id="9_hhytc"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_c722j"]
-size = Vector3(3.5, 2, 3.5)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tn2b2"]
+height = 1.0
+radius = 1.4
 
 [sub_resource type="Animation" id="Animation_5p28g"]
 length = 0.001
@@ -35,7 +36,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -162,11 +163,10 @@ albedo_color = Color(0.84, 0.84, 0.84, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_mxhco"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhytc"]
-render_priority = 1
 transparency = 1
 shading_mode = 0
+albedo_color = Color(1, 0.9346667, 0.51, 1)
 albedo_texture = ExtResource("4_ixfqd")
-texture_filter = 0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_yro45"]
 top_radius = 1.0
@@ -174,10 +174,10 @@ bottom_radius = 0.7
 height = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5sfky"]
-render_priority = 1
+render_priority = 0
 shader = ExtResource("2_5p28g")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ofcr3"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_kkg5w"]
 
 [node name="Goal" type="Area3D" unique_id=940934265]
 collision_layer = 3
@@ -185,8 +185,8 @@ collision_mask = 3
 script = ExtResource("1_yro45")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=9082894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0500001, 1.15, 0)
-shape = SubResource("BoxShape3D_c722j")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_tn2b2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674788229]
 libraries/ = SubResource("AnimationLibrary_ixfqd")
@@ -205,6 +205,7 @@ surface_material_override/4 = SubResource("StandardMaterial3D_mxhco")
 
 [node name="GlowControl" type="Node3D" parent="Meshes" unique_id=35666211]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
 
 [node name="Glow" type="MeshInstance3D" parent="Meshes/GlowControl" unique_id=1853923367]
 transform = Transform3D(-8.305164e-08, 0, 1.9, 0, 1.9, 0, -1.9, 0, -8.305164e-08, 0, 0.01, 0)
@@ -223,8 +224,7 @@ collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Detection" unique_id=901176429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_ofcr3")
-disabled = true
+shape = SubResource("BoxShape3D_kkg5w")
 
 [node name="GoalSFX" type="AudioStreamPlayer" parent="." unique_id=591102287]
 stream = ExtResource("8_mxhco")
