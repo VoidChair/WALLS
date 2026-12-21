@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d52ynjrta7yu"]
+
+[ext_resource type="Texture2D" uid="uid://7apn5w461ebf" path="res://Environment/LevelTrigger/BugColor.png" id="1_ij6oc"]
+
+[resource]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+albedo_texture = ExtResource("1_ij6oc")
+texture_filter = 0

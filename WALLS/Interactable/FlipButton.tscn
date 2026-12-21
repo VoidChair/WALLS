@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://n4urq0b4lwqi"]
+
+[ext_resource type="Script" uid="uid://cn5ruthp6obiu" path="res://Interactable/FlipButton.gd" id="1_ge4ix"]
+[ext_resource type="Material" uid="uid://dybjfkwspql3u" path="res://Interactable/Grid/FlipButton.tres" id="2_5ce64"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ce64"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(2, 0.001, 1)
+
+[node name="FlipButton" type="Area3D" unique_id=1039853418]
+script = ExtResource("1_ge4ix")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=738321220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 0)
+shape = SubResource("BoxShape3D_5ce64")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=981896789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.01, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_g4v7s")
+surface_material_override/0 = ExtResource("2_5ce64")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

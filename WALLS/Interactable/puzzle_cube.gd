@@ -19,18 +19,25 @@ var active = false
 
 
 func _ready() -> void:
+	starting_pos = global_position
 	anim.play("hidden")
+	hide()
+	
 
 func begin():
-	coll.set_deferred("disabled", false)
-	area_coll.set_deferred("disabled", false)
+	global_position.y = 32
+	#delay = (abs(global_position.x) + global_position.z) * 0.04
+	#delay = abs(global_position.x - get_parent_node_3d().global_position.x) * 0.04
+	delay = abs((global_position - get_parent_node_3d().global_position).length()) * 0.04
+	await get_tree().create_timer(delay, false).timeout
 	if starting_pos: 
-		pass
+		global_position.x = starting_pos.x
+		global_position.z = starting_pos.z
 	else:
 		starting_pos = global_position
-	global_position.y = 30
-	delay = (abs(global_position.x) + global_position.z) * 0.04
-	await get_tree().create_timer(delay, false).timeout
+	show()
+	coll.set_deferred("disabled", false)
+	area_coll.set_deferred("disabled", false)
 	velocity.y = grav
 	active = true
 	can_fall = true
@@ -122,6 +129,12 @@ func fall():
 	anim.play("start")
 	global_position = starting_pos + Vector3(0, 30, 0)
 	can_fall = true
+
+func released():
+	show()
+	coll.set_deferred("disabled", false)
+	can_fall = true
+
 
 func reset():
 	ascend = false

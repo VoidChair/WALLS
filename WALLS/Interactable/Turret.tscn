@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://ctbfc34voyx8b"]
+
+[ext_resource type="Material" uid="uid://c3rdt14txniq8" path="res://Interactable/TurretRadius.tres" id="1_7q0r0"]
+[ext_resource type="Script" uid="uid://c7x7tgj5delxd" path="res://Interactable/turret.gd" id="1_bxf7m"]
+[ext_resource type="Texture2D" uid="uid://cynj8cboqwxxn" path="res://Interactable/TurretRadius.png" id="3_lq38h"]
+[ext_resource type="ArrayMesh" uid="uid://o8mhi1cj7t0v" path="res://Interactable/Laser.obj" id="4_man5n"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k7kdf"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_te6l6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e4r2a"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.26666668)
+albedo_texture = ExtResource("3_lq38h")
+
+[sub_resource type="PrismMesh" id="PrismMesh_g4v7s"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nrv3"]
+size = Vector3(0.1, 1, 45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[sub_resource type="Animation" id="Animation_bxf7m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshRoot/LaserBase:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshRoot/LaserBase:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshRoot/LaserBase:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lq38h"]
+resource_name = "lock_on"
+length = 2.5000000000000004
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshRoot/LaserBase:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshRoot/LaserBase:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.5, 1.5999999, 2),
+"transitions": PackedFloat32Array(1, 0.6155722, 2.0705302, 1, 1),
+"update": 0,
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1), Vector3(2, 2, 2), Vector3(3, 3, 3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshRoot/LaserBase:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.4666667, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"fire"
+}, {
+"args": [],
+"method": &"repeat"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_man5n"]
+_data = {
+&"RESET": SubResource("Animation_bxf7m"),
+&"lock_on": SubResource("Animation_lq38h")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+shading_mode = 0
+
+[node name="Turret" type="Node3D" unique_id=733113746]
+script = ExtResource("1_bxf7m")
+
+[node name="Radius" type="MeshInstance3D" parent="." unique_id=163191083]
+transform = Transform3D(14, 0, 0, 0, 0.1, 0, 0, 0, 14, 0, 1, 0)
+visible = false
+mesh = SubResource("CylinderMesh_k7kdf")
+surface_material_override/0 = ExtResource("1_7q0r0")
+
+[node name="Radius2" type="MeshInstance3D" parent="." unique_id=842194790]
+transform = Transform3D(7.615, 0, 0, 0, 0.072, 0, 0, 0, 7.615, 0, 0.6, 0)
+visible = false
+mesh = SubResource("PlaneMesh_te6l6")
+surface_material_override/0 = SubResource("StandardMaterial3D_e4r2a")
+
+[node name="MeshRoot" type="Node3D" parent="." unique_id=1109041654]
+
+[node name="Body" type="MeshInstance3D" parent="MeshRoot" unique_id=1151142386]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.6, 0)
+mesh = SubResource("PrismMesh_g4v7s")
+
+[node name="LaserBase" type="MeshInstance3D" parent="MeshRoot" unique_id=1650183933]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0.6, 1.1)
+visible = false
+mesh = SubResource("SphereMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Ray1" type="ShapeCast3D" parent="." unique_id=1179715449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_g4v7s")
+target_position = Vector3(0, 0, 50)
+
+[node name="Ray2" type="ShapeCast3D" parent="." unique_id=1177947722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+shape = SubResource("SphereShape3D_g4v7s")
+target_position = Vector3(0, 0, 10)
+
+[node name="DetectArea" type="Area3D" parent="." unique_id=17570097]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectArea" unique_id=1300841353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57500005, 22)
+shape = SubResource("BoxShape3D_1nrv3")
+
+[node name="TestMesh" type="MeshInstance3D" parent="." unique_id=1164060206]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=488419617]
+libraries/ = SubResource("AnimationLibrary_man5n")
+
+[node name="Laser" type="MeshInstance3D" parent="." unique_id=1618085203]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 0.5, 0.25)
+mesh = ExtResource("4_man5n")
+surface_material_override/0 = SubResource("StandardMaterial3D_57qmd")
+
+[connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]
+[connection signal="body_exited" from="DetectArea" to="." method="_on_detect_area_body_exited"]

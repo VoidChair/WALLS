@@ -2,20 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cqe720m8m1x77" path="res://Environment/level_trigger.gd" id="1_aq86i"]
 [ext_resource type="ArrayMesh" uid="uid://dxbxtxfo8utxr" path="res://Environment/Cube1.obj" id="2_it6ph"]
-[ext_resource type="Material" uid="uid://c73v8cstm5tgp" path="res://Environment/CubeMat2.tres" id="3_0vo6o"]
-[ext_resource type="Texture2D" uid="uid://fhspheg73shb" path="res://Interactable/LevelRadius.png" id="4_0vo6o"]
+[ext_resource type="Material" uid="uid://vl8vywoa7xxc" path="res://Environment/Grass/Cube2.tres" id="3_t7rjf"]
+[ext_resource type="FontFile" uid="uid://baevlu0hjh1qe" path="res://UI/Urban 20.ttf" id="4_eodel"]
+[ext_resource type="Material" uid="uid://bt2x06t8es04p" path="res://Environment/LevelTrigger/LevelOutline.tres" id="5_t7rjf"]
 [ext_resource type="AudioStream" uid="uid://d4dvmpkmagvpo" path="res://SFX/goal2.wav" id="6_eodel"]
+[ext_resource type="Material" uid="uid://c6pxle6jjihf5" path="res://Environment/LevelTrigger/BugEmpty.tres" id="6_mfubv"]
+[ext_resource type="Material" uid="uid://d52ynjrta7yu" path="res://Environment/LevelTrigger/BugColor.tres" id="7_ihh18"]
+[ext_resource type="Material" uid="uid://4e487rhjrg8h" path="res://Environment/LevelTrigger/FlagEmpty.tres" id="8_ygr2l"]
+[ext_resource type="Material" uid="uid://cx1ga6ncqvnjy" path="res://Environment/LevelTrigger/FlagColor.tres" id="9_47yw7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uxok0"]
+size = Vector3(1, 0.89990234, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5sova"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eodel"]
-resource_local_to_scene = true
-transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 0.989, 0.66999996, 1)
-albedo_texture = ExtResource("4_0vo6o")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0vo6o"]
 size = Vector3(2, 1, 2)
@@ -86,7 +85,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 0.989, 0.66999996, 1)]
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -98,11 +97,36 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 0.96500003, 0.79, 1)]
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_t7rjf"]
-resource_name = "completed"
+resource_name = "blue"
+length = 0.00999999999999999
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -113,7 +137,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.48000002, 1, 0.97400004, 1)]
+"values": [Color(0.47843137, 1, 0.972549, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -128,8 +152,137 @@ tracks/1/keys = {
 "values": [Color(0.48000002, 1, 0.97400004, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_0ofci"]
+resource_name = "bug"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.95686275, 1, 0.47843137, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mfubv"]
+resource_name = "bug_blue"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.47843137, 1, 0.972549, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q1g2l"]
+resource_name = "bug_purple"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.67058825, 0.47843137, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_47yw7"]
+resource_name = "bug_red"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.4509804, 0.4509804, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_x1soh"]
+resource_name = "flag"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.95686275, 1, 0.47843137, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ihh18"]
+resource_name = "flag_blue"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.47843137, 1, 0.972549, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f3kl0"]
+resource_name = "flag_purple"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.67058825, 0.47843137, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ouchk"]
+resource_name = "flag_red"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.4509804, 0.4509804, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_ney7u"]
 resource_name = "locked"
+length = 0.00999999999999999
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -153,6 +306,86 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(0.37, 0.37, 0.37, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cube1/BugEmpty/BugColor:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cube1/FlagEmpty/FlagColor:surface_material_override/0:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.34117648, 0.34117648, 0.34117648, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_n1ppy"]
+resource_name = "purple"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/Outline:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.67058825, 0.47843137, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cube1/LevelNumber:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.67066675, 0.48000002, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ygr2l"]
+resource_name = "red"
+length = 0.00999999999999999
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube1/Outline:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.4509804, 0.4509804, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cube1/LevelNumber:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.45, 0.45, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_bjuh4"]
@@ -185,8 +418,18 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ney7u"]
 _data = {
 &"RESET": SubResource("Animation_nm07h"),
-&"completed": SubResource("Animation_t7rjf"),
+&"blue": SubResource("Animation_t7rjf"),
+&"bug": SubResource("Animation_0ofci"),
+&"bug_blue": SubResource("Animation_mfubv"),
+&"bug_purple": SubResource("Animation_q1g2l"),
+&"bug_red": SubResource("Animation_47yw7"),
+&"flag": SubResource("Animation_x1soh"),
+&"flag_blue": SubResource("Animation_ihh18"),
+&"flag_purple": SubResource("Animation_f3kl0"),
+&"flag_red": SubResource("Animation_ouchk"),
 &"locked": SubResource("Animation_ney7u"),
+&"purple": SubResource("Animation_n1ppy"),
+&"red": SubResource("Animation_ygr2l"),
 &"unlocked": SubResource("Animation_bjuh4")
 }
 
@@ -194,7 +437,8 @@ _data = {
 script = ExtResource("1_aq86i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1172893397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5500488, 0)
+visible = false
 shape = SubResource("BoxShape3D_uxok0")
 disabled = true
 
@@ -202,20 +446,43 @@ disabled = true
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, -0.5, 0)
 cast_shadow = 0
 mesh = ExtResource("2_it6ph")
-surface_material_override/0 = ExtResource("3_0vo6o")
+surface_material_override/0 = ExtResource("3_t7rjf")
 
 [node name="LevelNumber" type="Label3D" parent="Cube1" unique_id=1492007643]
-transform = Transform3D(-0.185, 2.7934224e-08, 1.2210437e-15, 0, -8.086607e-09, 0.185, 2.7934224e-08, 0.185, 8.086607e-09, 0, 0.54999995, 0.024619982)
-modulate = Color(1, 0.96500003, 0.79, 1)
+transform = Transform3D(-0.215, 3.2464097e-08, 1.4190508e-15, 0, -9.397948e-09, 0.215, 3.2464097e-08, 0.215, 9.397948e-09, -0.009271383, 0.5698215, 0.14567924)
+modulate = Color(0.34117648, 0.34117648, 0.34117648, 1)
 text = "1"
+font = ExtResource("4_eodel")
 font_size = 591
-outline_size = 127
+outline_size = 76
 
 [node name="Outline" type="MeshInstance3D" parent="Cube1" unique_id=1377702965]
-transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.53, 0)
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.5498215, -0.01196377)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_5sova")
-surface_material_override/0 = SubResource("StandardMaterial3D_eodel")
+surface_material_override/0 = ExtResource("5_t7rjf")
+
+[node name="BugEmpty" type="MeshInstance3D" parent="Cube1" unique_id=736423984]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 1, 0, 4.371139e-08, 0, -0.5, 0, 0.5498215, -0.044830903)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5sova")
+surface_material_override/0 = ExtResource("6_mfubv")
+
+[node name="BugColor" type="MeshInstance3D" parent="Cube1/BugEmpty" unique_id=530742236]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5sova")
+surface_material_override/0 = ExtResource("7_ihh18")
+
+[node name="FlagEmpty" type="MeshInstance3D" parent="Cube1" unique_id=1681834650]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 1, 0, 4.371139e-08, 0, -0.5, 0, 0.5498215, -0.044830903)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5sova")
+surface_material_override/0 = ExtResource("8_ygr2l")
+
+[node name="FlagColor" type="MeshInstance3D" parent="Cube1/FlagEmpty" unique_id=245095724]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5sova")
+surface_material_override/0 = ExtResource("9_47yw7")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1317487068 groups=["environment"]]
 collision_layer = 5
@@ -223,6 +490,7 @@ collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1353326783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
 shape = SubResource("BoxShape3D_0vo6o")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=467205791]

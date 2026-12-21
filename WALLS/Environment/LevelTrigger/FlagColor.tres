@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cx1ga6ncqvnjy"]
+
+[ext_resource type="Texture2D" uid="uid://36hegfrs6v2c" path="res://Environment/LevelTrigger/FlagColor.png" id="1_fw3qo"]
+
+[resource]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+albedo_texture = ExtResource("1_fw3qo")
+texture_filter = 0

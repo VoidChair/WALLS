@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dgjj4acbalcgh"]
+
+[ext_resource type="Shader" uid="uid://cv87b76gnxysg" path="res://Environment/CubeShader.tres" id="1_wpv5y"]
+[ext_resource type="Texture2D" uid="uid://c7lh84c5fuyra" path="res://Environment/Snow/CubeSnowEdge2.png" id="2_rlc8s"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wpv5y")
+shader_parameter/Texture2DParameter = ExtResource("2_rlc8s")
+shader_parameter/Color = Color(0.631373, 0.631373, 0.631373, 1)

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://7f7jsaxoadgt"]
+
+[ext_resource type="Shader" uid="uid://f08f5tm0uwhq" path="res://Environment/Snow/AuroraBorealisShader.tres" id="1_otmeu"]
+
+[resource]
+render_priority = 4
+shader = ExtResource("1_otmeu")
+shader_parameter/Opacity = 0.0

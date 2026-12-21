@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://coxtdtya0qmi"]
+
+[ext_resource type="Shader" uid="uid://baqg64wm542vf" path="res://Environment/Grass/Tree1.tres" id="1_6o3gk"]
+[ext_resource type="Texture2D" uid="uid://daurklt7wu61t" path="res://Environment/TreeTex1.png" id="2_wqugi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6o3gk")
+shader_parameter/Texture2DParameter = ExtResource("2_wqugi")
+shader_parameter/FloatParameter = 0.2

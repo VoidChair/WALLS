@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgg4oqict042j"]
+
+[ext_resource type="Texture2D" uid="uid://bexjr77rdw7xm" path="res://Environment/GrassEdgeEmpty.png" id="1_ij88l"]
+
+[resource]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+albedo_texture = ExtResource("1_ij88l")
+texture_filter = 0

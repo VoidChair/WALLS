@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bxkn24bq7dvx"]
+
+[ext_resource type="Shader" uid="uid://c4sxw3u7ismcv" path="res://Environment/water.tres" id="1_s3nww"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 2
+shader = ExtResource("1_s3nww")
+shader_parameter/Scale = 5.0
+shader_parameter/Opacity = 0.0

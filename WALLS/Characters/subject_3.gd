@@ -20,10 +20,10 @@ var go_forward = true
 var walled = false
 var pit = false
 
-@export var starting_rot := 0.0
-var starting_position := Vector3(0, 0, 0)
+@export var starting_rot = 0.0
+var starting_position = Vector3(0, 0, 0)
 var started = false
-var delay := 0.05
+var delay = 0.05
 
 @onready var looker: Node3D = $Looker
 
@@ -40,10 +40,14 @@ var delay := 0.05
 
 var cube: Node3D
 var cube_hold = false
+@onready var collectible_pos: Node3D = $MeshControl/CollectiblePos
+var collected = false
 
 @onready var trail_timer: Timer = $TrailTimer
 @onready var dots: Node3D = $Dots
 const TRAIL = preload("res://Characters/subject_3_trail.tscn")
+
+var sitting = false
 
 var can_move = false
 var can_fall = false
@@ -56,6 +60,7 @@ var grav = -30.0
 var ascend = false
 var grounded = false
 var test = 0
+var active = false
 
 @onready var walk_sfx: AudioStreamPlayer = $WalkSFX
 @onready var sit_sfx: AudioStreamPlayer = $SitSFX
@@ -64,14 +69,26 @@ var test = 0
 func _ready() -> void:
 	hide()
 
+func wait():
+	anim_tree["parameters/conditions/waiting"] = true
+	cube_anim.play("Wait")
+	show()
+	global_position.y = 0.0
+	looker.rotation.y = deg_to_rad(starting_rot)
+	mesh.rotation.y = looker.rotation.y
+	starting_position = global_position
+
 func begin():
+	active = true
+	forward_coll.set_deferred("disabled", false)
 	coll.set_deferred("disabled", false)
 	looker.rotation.y = deg_to_rad(starting_rot)
 	mesh.rotation.y = looker.rotation.y
 	starting_position = global_position
 	global_position.y += 30.0
 	show()
-	delay = (abs(global_position.x) + global_position.z) * 0.04 + 0.05
+	#delay = (abs(global_position.x) + global_position.z) * 0.04 + 0.05
+	delay = abs((global_position - get_parent_node_3d().global_position).length()) * 0.04
 	await get_tree().create_timer(delay, false).timeout
 	velocity.y = grav
 	can_fall = true
@@ -91,6 +108,8 @@ func start():
 	trail_timer.start()
 
 func _physics_process(delta: float) -> void:
+	if active == false:
+		return
 	if ascend == true:
 		velocity.y = lerpf(velocity.y, 25, delta * 2)
 	elif not is_on_floor() and can_fall == true:
@@ -187,19 +206,25 @@ func reset():
 	global_position = starting_position
 	looker.rotation.y = deg_to_rad(starting_rot)
 	mesh.rotation.y = looker.rotation.y
-	cube_anim.stop()
-	cube_anim.queue("Drop")
 	puzzle_cube.hide()
 	cube_hold = false
 	trail_timer.stop()
 	trail_timer.paused = false
 	coll.set_deferred("disabled", false)
+	collected = false
 	if dots.get_child_count() > 0:
 		for c in dots.get_children():
 			c.pause()
+	if sitting == true:
+		cube_anim.play("LockIn")
+		sitting = false
+	else:
+		cube_anim.stop()
+		cube_anim.queue("Drop")
 
 func goal():
 	coll.set_deferred("disabled", true)
+	forward_coll.set_deferred("disabled", true)
 	can_move = false
 	ascend = true
 	trail_timer.paused = true
@@ -208,8 +233,11 @@ func goal():
 	await get_tree().create_timer(3.0, false).timeout
 	ascend = false
 	can_fall = false
+	active = false
 
 func end():
+	coll.set_deferred("disabled", true)
+	forward_coll.set_deferred("disabled", true)
 	can_move = false
 	ascend = true
 	trail_timer.paused = true
@@ -219,6 +247,38 @@ func end():
 	await get_tree().create_timer(3.0, false).timeout
 	ascend = false
 	can_fall = false
+	active = false
+	hide()
+	reset()
+
+func greetings():
+	can_move = false
+	trail_timer.paused = true
+	anim_tree["parameters/conditions/greetings"] = true
+	await get_tree().create_timer(2.0, false).timeout
+	ascend = true
+	cube_anim.play("Spin")
+	if dots.get_child_count() > 0:
+		for c in dots.get_children():
+			c.disappear()
+	anim_tree["parameters/conditions/greetings"] = false
+	await get_tree().create_timer(3.0, false).timeout
+	ascend = false
+	can_fall = false
+	reset()
+	await get_tree().create_timer(1.0, false).timeout
+	wait()
+
+func wake_up():
+	forward_coll.set_deferred("disabled", false)
+	coll.set_deferred("disabled", false)
+	anim_tree["parameters/conditions/waiting"] = false
+	anim_tree["parameters/conditions/awake"] = true
+	await get_tree().create_timer(3.0, false).timeout
+	cube_anim.play("Wake")
+	active = true
+	can_fall = true
+
 
 #func intersection():
 	#if walled == true or interrupt == true or started == false:
@@ -228,8 +288,6 @@ func end():
 	##await get_tree().create_timer(0.2, false).timeout
 	##position.x = snappedf(position.x, 0.5)
 	##position.z = snappedf(position.z, 0.5)
-	#print(global_position)
-	#print(position)
 	#if left_turn == true:
 		#walled = false
 		#looker.rotation.y += deg_to_rad(90)
@@ -301,6 +359,7 @@ func walk():
 
 func sit():
 	can_move = false
+	sitting = true
 	anim_tree["parameters/conditions/go"] = false
 	anim_tree["parameters/conditions/stare"] = true
 	cube_anim.play("Stare")
@@ -317,6 +376,7 @@ func sit():
 		anim_tree["parameters/Movement/CubeSwitch/blend_amount"] = 0
 		anim_tree["parameters/LookLeft/blend_position"] = 0
 		anim_tree["parameters/LookRight/blend_position"] = 0
+	get_tree().current_scene.contemplate()
 	await get_tree().create_timer(1.0, false).timeout
 	if started == false:
 		return
@@ -324,7 +384,13 @@ func sit():
 	sit_sfx_2.play()
 	anim_tree["parameters/conditions/sit"] = true
 	anim_tree["parameters/conditions/stare"] = false
-	get_tree().current_scene.contemplate()
+	await get_tree().create_timer(2.0, false).timeout
+	if started == false:
+		return
+	#for s in stars.get_children():
+		#s.sit()
+	#stars.show()
+	#get_tree().current_scene.zoom_out()
 
 func collide():
 	if interrupt == true: 
@@ -375,6 +441,12 @@ func fall():
 	if started == false:
 		return
 	can_move = true
+
+
+func collect(c):
+	c.collect(3, collectible_pos)
+	collected = true
+
 
 func _on_forward_body_entered(body: Node3D) -> void:
 	if body.is_in_group("environment") and walled == false and can_move == true:

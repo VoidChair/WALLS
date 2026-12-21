@@ -242,6 +242,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_hjl4j")
 theme_override_styles/focus = SubResource("StyleBoxFlat_hjl4j")
 
 [node name="HintIcon" type="Sprite2D" parent="." unique_id=823335861]
+visible = false
 position = Vector2(288, 992)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_8ycsl")
@@ -251,6 +252,7 @@ visible = false
 texture = ExtResource("9_yvo0o")
 
 [node name="HintButton" type="Button" parent="." unique_id=324620256]
+visible = false
 layout_mode = 0
 offset_left = 243.0
 offset_top = 946.0

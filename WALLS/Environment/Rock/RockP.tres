@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bv0y10lyaqjax"]
+
+[ext_resource type="Shader" uid="uid://cv87b76gnxysg" path="res://Environment/CubeShader.tres" id="1_h4qia"]
+[ext_resource type="Texture2D" uid="uid://bb5lhu5xi2yah" path="res://Environment/Rock/RockP.png" id="2_ynj52"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_h4qia")
+shader_parameter/Texture2DParameter = ExtResource("2_ynj52")
+shader_parameter/Float = Color(0.6, 0.53333336, 0.53333336, 1)

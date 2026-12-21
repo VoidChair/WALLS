@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b22ooh0rkrab6"]
+
+[ext_resource type="Shader" uid="uid://cqgr8vq5y1mjt" path="res://Environment/CubeShader.tres" id="1_pmq8e"]
+[ext_resource type="Texture2D" uid="uid://bax5rvy13u13x" path="res://Environment/CubeTextureGrassEdge2.png" id="2_cgbpd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pmq8e")
+shader_parameter/Texture2DParameter = ExtResource("2_cgbpd")
+shader_parameter/ColorParameter = Color(0.631373, 0.631373, 0.631373, 1)

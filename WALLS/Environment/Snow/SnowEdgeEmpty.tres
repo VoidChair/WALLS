@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d15tytdyibcre"]
+
+[ext_resource type="Texture2D" uid="uid://cfnkhbnxa2gke" path="res://Environment/Snow/SnowEdgeEmpty.png" id="1_t7nt2"]
+
+[resource]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+albedo_texture = ExtResource("1_t7nt2")
+texture_filter = 0

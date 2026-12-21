@@ -9,17 +9,21 @@ var drum_vol := -40.0
 var paused = false
 var acc := 1.0
 var contemplating = false
+var moving = false
+
+func _ready() -> void:
+	music.volume_db = -5.0
 
 func begin():
 	#main.volume_db = -80.0
 	#bass.volume_db = -20.0
 	#drums.volume_db = -40.0
-	acc = 0.25
-	main_vol = -5.0
-	bass_vol = -20.0
-	drum_vol = -40.0
-	await get_tree().create_timer(1.7, false).timeout
-	anim.play("RESET")
+	#acc = 0.25
+	#main_vol = -5.0
+	#bass_vol = -20.0
+	#drum_vol = -40.0
+	#await get_tree().create_timer(3.2, false).timeout
+	anim.play("Begin")
 	music.play()
 	#print("hi")
 
@@ -53,7 +57,10 @@ func contemplate():
 		#drums.volume_db = drum_vol - 10.0
 
 func start():
+	if moving == true:
+		return
 	anim.play("movement")
+	moving = true
 	#acc = 5.0
 	#main_vol = 0.0
 	#bass_vol = -5.0
@@ -65,12 +72,15 @@ func start():
 	#drums.volume_db = drum_vol
 
 func stop():
+	if moving == false:
+		return
 	if contemplating == true:
 		anim.stop()
 		anim.play("lock_in")
 	else:
 		anim.play_backwards("movement")
 	contemplating = false
+	moving = false
 	#acc = 2.0
 	#main_vol = -5.0
 	#bass_vol = -20.0
@@ -79,8 +89,12 @@ func stop():
 	#bass.volume_db = bass_vol
 	#drums.volume_db = drum_vol
 
+func fade_out():
+	anim.play("FadeOut")
+
+
 func deafen():
-	music.volume_db = -5.0
+	music.volume_db = -10.0
 
 func undeafen():
-	music.volume_db = 0.0
+	music.volume_db = -5.0

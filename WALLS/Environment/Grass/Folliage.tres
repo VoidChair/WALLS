@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cjmj4je747efa"]
+
+[ext_resource type="Texture2D" uid="uid://yv25aop5tohl" path="res://Environment/Folliage.png" id="1_asd22"]
+
+[resource]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_asd22")
+texture_filter = 0

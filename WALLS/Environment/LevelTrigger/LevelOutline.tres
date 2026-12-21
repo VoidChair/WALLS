@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bt2x06t8es04p"]
+
+[ext_resource type="Texture2D" uid="uid://baorkkp0jtqkn" path="res://Environment/LevelTrigger/Border.png" id="1_u8rpa"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+albedo_texture = ExtResource("1_u8rpa")
+texture_filter = 0

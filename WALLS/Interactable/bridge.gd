@@ -20,7 +20,8 @@ func begin():
 		empty.hide()
 		bridge.show()
 		coll.set_deferred("disabled", false)
-	delay = (abs(global_position.x) + global_position.z) * 0.04
+	#delay = (abs(global_position.x) + global_position.z) * 0.04
+	delay = abs((global_position - get_parent_node_3d().global_position).length()) * 0.08
 	await get_tree().create_timer(delay, false).timeout
 	anim.play("start")
 

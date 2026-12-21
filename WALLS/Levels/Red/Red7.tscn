@@ -1,0 +1,1031 @@
+[gd_scene format=3 uid="uid://xre3cbuovm8y"]
+
+[ext_resource type="Script" uid="uid://d3557hyyovbrv" path="res://Levels/level.gd" id="1_fyafp"]
+[ext_resource type="PackedScene" uid="uid://cldux2qwih24d" path="res://Characters/subject_2.tscn" id="2_uyp43"]
+[ext_resource type="PackedScene" uid="uid://clc45jqg03vei" path="res://Interactable/Grid/FlipWall.tscn" id="3_nw8yn"]
+[ext_resource type="PackedScene" uid="uid://0wmfohtiblsn" path="res://Interactable/Grid/FlipButtonMovable.tscn" id="4_fyafp"]
+[ext_resource type="PackedScene" uid="uid://dxyh2bw3214mg" path="res://Interactable/Goal.tscn" id="4_medku"]
+[ext_resource type="PackedScene" uid="uid://c2x5qcu5c5n75" path="res://Interactable/collectible.tscn" id="5_mcn1w"]
+[ext_resource type="PackedScene" uid="uid://cebahae64tmj4" path="res://Interactable/Button.tscn" id="6_gcfsw"]
+[ext_resource type="PackedScene" uid="uid://dyykxsokpvda3" path="res://Interactable/Bridge2x2Orange.tscn" id="7_h6qwx"]
+[ext_resource type="PackedScene" uid="uid://b4v2bl34mhpw7" path="res://Environment/placement_block.tscn" id="8_oy3kv"]
+[ext_resource type="Material" uid="uid://cnesktta7ox3m" path="res://Environment/Grass/Cube1.tres" id="9_hh3e4"]
+[ext_resource type="PackedScene" uid="uid://etjasbyyt0jt" path="res://Environment/static_block.tscn" id="10_kbp1k"]
+[ext_resource type="Material" uid="uid://vl8vywoa7xxc" path="res://Environment/Grass/Cube2.tres" id="11_ar3aq"]
+[ext_resource type="Material" uid="uid://c5dey6euiqnrs" path="res://Environment/Rock/CubeRockDark.tres" id="12_olfbv"]
+[ext_resource type="Material" uid="uid://bv0y10lyaqjax" path="res://Environment/Rock/RockP.tres" id="13_iejls"]
+[ext_resource type="Material" uid="uid://q7vdo83r1jlb" path="res://Environment/Rock/RockL2.tres" id="14_yl8xy"]
+[ext_resource type="PackedScene" uid="uid://bywj3bjc16eko" path="res://UI/fade_anim.tscn" id="15_l3j4m"]
+[ext_resource type="PackedScene" uid="uid://risif6yhud7v" path="res://UI/time_limit.tscn" id="16_e40bo"]
+[ext_resource type="PackedScene" uid="uid://5f2rnm2t2rxq" path="res://UI/level_ui.tscn" id="17_oeow1"]
+
+[node name="Red3" type="Node3D" unique_id=18007518 node_paths=PackedStringArray("subject_2", "button", "flag", "collectible", "flip_blocks")]
+script = ExtResource("1_fyafp")
+subject_2 = NodePath("Subjects/Subject2")
+button = NodePath("Interactables/Button")
+flag = NodePath("Interactables/Goal2")
+collectible = NodePath("Interactables/Collectible")
+flip_blocks = NodePath("FlipBlocks")
+
+[node name="Subjects" type="Node3D" parent="." unique_id=1673327672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 10)
+
+[node name="Subject2" parent="Subjects" unique_id=1566337552 instance=ExtResource("2_uyp43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 10)
+starting_rot = 180.0
+
+[node name="Blocks" type="Node3D" parent="." unique_id=1356617527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 10)
+
+[node name="FlipBlocks" type="Node3D" parent="." unique_id=463824637]
+
+[node name="FlipWall4" parent="FlipBlocks" unique_id=1131297570 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 14.5)
+
+[node name="FlipWall5" parent="FlipBlocks" unique_id=1138335588 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 12.5)
+
+[node name="FlipWall6" parent="FlipBlocks" unique_id=1450613222 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 18.5)
+
+[node name="FlipWall7" parent="FlipBlocks" unique_id=536785497 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 16.5)
+
+[node name="FlipWall8" parent="FlipBlocks" unique_id=1292208434 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 13.5)
+flip_wall = true
+
+[node name="FlipWall9" parent="FlipBlocks" unique_id=833930012 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 11.5)
+flip_wall = true
+
+[node name="FlipWall10" parent="FlipBlocks" unique_id=113131050 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 17.5)
+flip_wall = true
+
+[node name="FlipWall11" parent="FlipBlocks" unique_id=1277761055 instance=ExtResource("3_nw8yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 15.5)
+flip_wall = true
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1675224053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 10)
+
+[node name="FlipButton" parent="Interactables" unique_id=2033717033 node_paths=PackedStringArray("flip_walls") instance=ExtResource("4_fyafp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 0.5)
+flip_walls = NodePath("../../FlipBlocks")
+
+[node name="Goal2" parent="Interactables" unique_id=2041744066 node_paths=PackedStringArray("current_scene") instance=ExtResource("4_medku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -2)
+current_scene = NodePath("../..")
+
+[node name="Collectible" parent="Interactables" unique_id=1814527743 instance=ExtResource("5_mcn1w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 5)
+
+[node name="Button" parent="Interactables" unique_id=184482451 node_paths=PackedStringArray("target") instance=ExtResource("6_gcfsw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.5, 5)
+target = NodePath("../Bridge2x2")
+one_shot = true
+
+[node name="Bridge2x2" parent="Interactables" unique_id=704888154 instance=ExtResource("7_h6qwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, 1)
+
+[node name="Cubes" type="Node3D" parent="." unique_id=1286950026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, 10)
+
+[node name="PlacementBlock201" parent="Cubes" unique_id=384370456 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock203" parent="Cubes" unique_id=1888701164 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock238" parent="Cubes" unique_id=725521707 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock250" parent="Cubes" unique_id=381113487 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock252" parent="Cubes" unique_id=1449107409 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock253" parent="Cubes" unique_id=177700791 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock209" parent="Cubes" unique_id=1815036924 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock207" parent="Cubes" unique_id=1044145987 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock208" parent="Cubes" unique_id=1606542334 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock213" parent="Cubes" unique_id=1549248904 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock218" parent="Cubes" unique_id=859298494 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock219" parent="Cubes" unique_id=2023016619 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock220" parent="Cubes" unique_id=1961714787 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock222" parent="Cubes" unique_id=1080380904 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock223" parent="Cubes" unique_id=1647012674 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock224" parent="Cubes" unique_id=1397957407 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock228" parent="Cubes" unique_id=1531755955 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock257" parent="Cubes" unique_id=358516586 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock310" parent="Cubes" unique_id=980687211 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock311" parent="Cubes" unique_id=1193247806 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock214" parent="Cubes" unique_id=2009441352 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock216" parent="Cubes" unique_id=421597794 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock258" parent="Cubes" unique_id=1405091765 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock259" parent="Cubes" unique_id=1643747038 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock261" parent="Cubes" unique_id=760707913 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock231" parent="Cubes" unique_id=133054633 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock262" parent="Cubes" unique_id=374476995 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock242" parent="Cubes" unique_id=182594733 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock205" parent="Cubes" unique_id=71676342 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock206" parent="Cubes" unique_id=1473338915 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock239" parent="Cubes" unique_id=1696078806 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock251" parent="Cubes" unique_id=991239922 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock211" parent="Cubes" unique_id=166154195 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock212" parent="Cubes" unique_id=430173565 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock225" parent="Cubes" unique_id=1917865488 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock226" parent="Cubes" unique_id=2111114267 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock227" parent="Cubes" unique_id=170563726 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock229" parent="Cubes" unique_id=762128626 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock260" parent="Cubes" unique_id=310977894 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock245" parent="Cubes" unique_id=270158995 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock353" parent="Cubes" unique_id=1906956105 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock354" parent="Cubes" unique_id=1958248898 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock355" parent="Cubes" unique_id=1198848498 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock356" parent="Cubes" unique_id=476218981 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock357" parent="Cubes" unique_id=49144347 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock358" parent="Cubes" unique_id=784308853 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock359" parent="Cubes" unique_id=1993567266 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock360" parent="Cubes" unique_id=2018971596 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock363" parent="Cubes" unique_id=492525552 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock364" parent="Cubes" unique_id=388842088 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock243" parent="Cubes" unique_id=58618340 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock244" parent="Cubes" unique_id=791432396 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock274" parent="Cubes" unique_id=974293283 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock277" parent="Cubes" unique_id=322338913 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock279" parent="Cubes" unique_id=844131653 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock281" parent="Cubes" unique_id=464824040 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock286" parent="Cubes" unique_id=182314848 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock287" parent="Cubes" unique_id=470914039 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock288" parent="Cubes" unique_id=968779370 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock289" parent="Cubes" unique_id=938203382 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock295" parent="Cubes" unique_id=859268656 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock297" parent="Cubes" unique_id=1868256630 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock303" parent="Cubes" unique_id=1333978597 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock304" parent="Cubes" unique_id=2114002796 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="StaticBlock45" parent="Cubes" unique_id=891750139 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 0, 5.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("11_ar3aq")
+
+[node name="StaticBlock46" parent="Cubes" unique_id=2102677087 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 0, 5.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("11_ar3aq")
+
+[node name="StaticBlock47" parent="Cubes" unique_id=1372783057 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -11.5, 0, 4.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("11_ar3aq")
+
+[node name="StaticBlock48" parent="Cubes" unique_id=1907871252 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -10.5, 0, 4.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("11_ar3aq")
+
+[node name="StaticBlock105" parent="Cubes" unique_id=1680186029 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 9.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock107" parent="Cubes" unique_id=52959742 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 9.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock827" parent="Cubes" unique_id=2066720526 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(0, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 0, -6.5, 0, 8.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock830" parent="Cubes" unique_id=215513353 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, 11.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock831" parent="Cubes" unique_id=25314911 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 11.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock108" parent="Cubes" unique_id=270381721 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 10.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock109" parent="Cubes" unique_id=1576177317 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 10.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock832" parent="Cubes" unique_id=547794368 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 9.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock842" parent="Cubes" unique_id=641986535 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, 8.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1331" parent="Cubes" unique_id=1870056950 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(3.0597974e-07, 0, 1, 0, 1, 0, -1, 0, 3.0597974e-07, -5.5, 0, 8.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1332" parent="Cubes" unique_id=974630843 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, -3.4969113e-07, 0, 1, 0, 3.4969113e-07, 0, 1, -5.5, 0, 11.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1333" parent="Cubes" unique_id=1898866887 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-3.9340253e-07, 0, -1, 0, 1, 0, 1, 0, -3.9340253e-07, -8.5, 0, 11.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1334" parent="Cubes" unique_id=224373000 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 4.3711393e-07, 0, 1, 0, -4.3711393e-07, 0, -1, -8.5, 0, 8.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock835" parent="Cubes" unique_id=750112093 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 10.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock837" parent="Cubes" unique_id=1529195041 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 9.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock840" parent="Cubes" unique_id=942491894 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 10.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock106" parent="Cubes" unique_id=1289612525 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -2.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock110" parent="Cubes" unique_id=1571012397 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -2.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock828" parent="Cubes" unique_id=1813342213 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(0, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 0, -6.5, 0, -3.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock833" parent="Cubes" unique_id=1467143053 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.5, 0, -0.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock834" parent="Cubes" unique_id=1134802427 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, -0.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock111" parent="Cubes" unique_id=510118774 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -1.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock112" parent="Cubes" unique_id=12507051 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -1.5)
+surface_material_override/0 = ExtResource("11_ar3aq")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock836" parent="Cubes" unique_id=1651994756 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -2.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock843" parent="Cubes" unique_id=320432421 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5, 0, -3.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1335" parent="Cubes" unique_id=1153815809 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(3.0597974e-07, 0, 1, 0, 1, 0, -1, 0, 3.0597974e-07, -5.5, 0, -3.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1336" parent="Cubes" unique_id=636319523 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, -3.4969113e-07, 0, 1, 0, 3.4969113e-07, 0, 1, -5.5, 0, -0.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1337" parent="Cubes" unique_id=1159488781 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-3.9340253e-07, 0, -1, 0, 1, 0, 1, 0, -3.9340253e-07, -8.5, 0, -0.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock1338" parent="Cubes" unique_id=1524451428 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(-1, 0, 4.3711393e-07, 0, 1, 0, -4.3711393e-07, 0, -1, -8.5, 0, -3.5)
+surface_material_override/0 = ExtResource("14_yl8xy")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock838" parent="Cubes" unique_id=294843538 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -1.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock839" parent="Cubes" unique_id=273742919 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="StaticBlock841" parent="Cubes" unique_id=376328216 instance=ExtResource("10_kbp1k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -1.5)
+surface_material_override/0 = ExtResource("13_iejls")
+surface_material_override/1 = ExtResource("12_olfbv")
+audible = false
+
+[node name="PlacementBlock102" parent="Cubes" unique_id=2037483420 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock103" parent="Cubes" unique_id=648219894 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock104" parent="Cubes" unique_id=1641070478 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock176" parent="Cubes" unique_id=18078368 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock177" parent="Cubes" unique_id=836279347 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock178" parent="Cubes" unique_id=1461238640 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock263" parent="Cubes" unique_id=882368967 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock264" parent="Cubes" unique_id=1370324530 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock265" parent="Cubes" unique_id=1950906766 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock271" parent="Cubes" unique_id=987426829 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock272" parent="Cubes" unique_id=955131482 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock273" parent="Cubes" unique_id=1898827599 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock105" parent="Cubes" unique_id=1189959913 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock106" parent="Cubes" unique_id=416673481 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock107" parent="Cubes" unique_id=334378031 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock108" parent="Cubes" unique_id=318923859 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock170" parent="Cubes" unique_id=1201644027 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock179" parent="Cubes" unique_id=1945836732 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock180" parent="Cubes" unique_id=1764704612 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock181" parent="Cubes" unique_id=1761068829 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock275" parent="Cubes" unique_id=1737990511 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock276" parent="Cubes" unique_id=733826290 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock278" parent="Cubes" unique_id=1822975762 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock280" parent="Cubes" unique_id=403676871 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, -0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock282" parent="Cubes" unique_id=2067915245 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock284" parent="Cubes" unique_id=2047381629 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock285" parent="Cubes" unique_id=1949431153 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock290" parent="Cubes" unique_id=1587857937 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock120" parent="Cubes" unique_id=592861471 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 9.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock121" parent="Cubes" unique_id=974161294 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock122" parent="Cubes" unique_id=1533808024 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock192" parent="Cubes" unique_id=123440123 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 9.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock193" parent="Cubes" unique_id=1359475001 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock194" parent="Cubes" unique_id=1841517477 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock300" parent="Cubes" unique_id=603874296 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 9.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock308" parent="Cubes" unique_id=1244306765 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock337" parent="Cubes" unique_id=31500228 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock338" parent="Cubes" unique_id=911481581 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 9.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock341" parent="Cubes" unique_id=1364966882 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock342" parent="Cubes" unique_id=442146266 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock123" parent="Cubes" unique_id=1448493341 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock195" parent="Cubes" unique_id=768059047 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock347" parent="Cubes" unique_id=815165651 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock352" parent="Cubes" unique_id=1448796905 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock109" parent="Cubes" unique_id=1835443733 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock110" parent="Cubes" unique_id=1501138547 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock111" parent="Cubes" unique_id=184214097 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock182" parent="Cubes" unique_id=1305618201 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock183" parent="Cubes" unique_id=1141032379 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock184" parent="Cubes" unique_id=957730382 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock270" parent="Cubes" unique_id=43605075 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock283" parent="Cubes" unique_id=1448570313 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock294" parent="Cubes" unique_id=609983137 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock296" parent="Cubes" unique_id=1441248622 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 4.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock298" parent="Cubes" unique_id=2091803126 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock299" parent="Cubes" unique_id=1023263445 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock112" parent="Cubes" unique_id=179621217 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock113" parent="Cubes" unique_id=910144213 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock171" parent="Cubes" unique_id=671972467 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock185" parent="Cubes" unique_id=1547723258 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock301" parent="Cubes" unique_id=1299423265 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock302" parent="Cubes" unique_id=2111088374 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock305" parent="Cubes" unique_id=1348087889 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock306" parent="Cubes" unique_id=525009002 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock124" parent="Cubes" unique_id=1023356584 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock125" parent="Cubes" unique_id=861638320 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock126" parent="Cubes" unique_id=2051225329 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock196" parent="Cubes" unique_id=876107374 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock197" parent="Cubes" unique_id=1305369279 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock198" parent="Cubes" unique_id=1132917683 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock307" parent="Cubes" unique_id=582938414 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock309" parent="Cubes" unique_id=573497168 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock339" parent="Cubes" unique_id=217769336 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock340" parent="Cubes" unique_id=1784966706 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 8.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock365" parent="Cubes" unique_id=264211667 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 7.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock366" parent="Cubes" unique_id=319530254 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock127" parent="Cubes" unique_id=1120495054 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock199" parent="Cubes" unique_id=461194069 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock367" parent="Cubes" unique_id=2016592811 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="PlacementBlock368" parent="Cubes" unique_id=1239546970 instance=ExtResource("8_oy3kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 5.5)
+surface_material_override/0 = ExtResource("9_hh3e4")
+surface_material_override/1 = ExtResource("9_hh3e4")
+
+[node name="FadeAnim" parent="." unique_id=1666654621 instance=ExtResource("15_l3j4m")]
+
+[node name="TimeLimit" parent="." unique_id=1340037575 instance=ExtResource("16_e40bo")]
+
+[node name="LevelUI" parent="." unique_id=1108000162 instance=ExtResource("17_oeow1")]

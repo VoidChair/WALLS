@@ -67,6 +67,30 @@ func goal():
 	await get_tree().process_frame
 	get_tree().change_scene_to_file(next_level)
 
+func begin():
+	#Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
+	#Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	#fade_anim.play("FadeIn")
+	if subject_1:
+		subject_1.begin()
+	if subject_2:
+		subject_2.begin()
+	if subject_3:
+		subject_3.begin()
+	#if subject_4:
+		#subject_4.begin()
+	for b in blocks_control.get_children():
+		b.begin()
+	#if flip_blocks:
+		#for f in flip_blocks.get_children():
+			#f.begin()
+	#for c in cubes.get_children():
+		#c.begin()
+	for i in interactables.get_children():
+		i.begin()
+	#active = true
+	total_subjects = subjects
+
 func level(l):
 	total_subjects -= 1
 	if total_subjects > 0:
